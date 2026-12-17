@@ -77,4 +77,13 @@ Troubleshooting Log
 * Documented root-cause fixes for CRYPT_E_REVOCATION_OFFLINE startup blocks
 * IIS allowDoubleEscaping for + Delta CRL URLs (truncated strings)
 * AD Certification Authorities container cleanup.
-</br>
+
+-------------------------
+
+<ins>Repository Contents</ins> : </br>
+
+• `diagrams/` — Draw.io network and PKI architecture diagram (.png and .drawio).
+
+• `scripts/` — PowerShell deployment scripts used to configure AD DS, DNS, DHCP, Two-Tier PKI, and IIS HTTPS bindings.
+
+• `docs/` — Verification command outputs and troubleshooting notes.
