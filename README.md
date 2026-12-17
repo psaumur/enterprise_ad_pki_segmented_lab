@@ -49,7 +49,7 @@ Air-Gapped Two-Tier PKI (AD CS + IIS):</br>
 
 * Separated the offline 4096-bit Standalone Root CA (Corp-Root-CA) from the online Enterprise Issuing CA (Corp-Issuing-CA).
 * Published Root CA trust to domain endpoints via Active Directory GPO
-* Hosted HTTP AIA/CDP revocation endpoints on IIS (http://lab.local).
+* Hosted HTTP AIA/CDP revocation endpoints on IIS (`http://pki.corp.lab.local`).
 </br>
 End-to-End Trusted Internal HTTPS (WEB1):</br>
 
@@ -70,7 +70,7 @@ PKI Chain & Revocation Health
 </br>
 
 Firewall Segmentation Enforcement
-* Verified from CL1 (10.10.30.100) that `https://pki.corp.lab.local` loaded with a trusted padlock (TCP 443 -> True), while `Test-NetConnection 10.10.20.21 -Port 3389` and `445` returned `False`.
+* Verified from CL1 (10.10.30.100) that `https://intranet.corp.lab.local` loaded with a trusted padlock (TCP 443 -> True), while `Test-NetConnection 10.10.20.21 -Port 3389` and `445` returned `False`.
 </br>
 
 Troubleshooting Log
