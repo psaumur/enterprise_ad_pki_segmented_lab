@@ -22,7 +22,7 @@ A personal homelab simulating a segmented enterprise network built using Virtual
 | DC1      | Windows Server 2022 | VLAN20-SRV (10.10.20.0/24)  | 10.10.20.10         | Primary Domain Controller (corp.local.lab), AD-Integrated DNS, DHCP Server                         |
 | DC2      | Windows Server 2022 | VLAN20-SRV (10.10.20.0/24)  | 10.10.20.11         | Secondary Domain Controller, Multi-Master AD/DNS Replication                                       |
 | ROOT-CA  | Windows Server 2022 | Air-Gapped (Offline)        | None                | Standalone Offline Root CA (Corp-Root-CA) -- Powered off after signing                             |
-| SUB-CA1  | Windows Server 2022 | VLAN20-SRV (10.10.20.0/24)  | 10.10.20.20         | Enterprise Subordinate Issuing CA (Corp-Issuing-CA) & IIS HTTP AIA/CDP<br><br>(pki.corp.lab.local) |
+| SUB-CA1  | Windows Server 2022 | VLAN20-SRV (10.10.20.0/24)  | 10.10.20.20         | Enterprise Subordinate Issuing CA (Corp-Issuing-CA) & IIS HTTP AIA/CDP (pki.corp.lab.local) |
 | WEB1     | Windows Server 2022 | VLAN20-SRV (10.10.20.0/24)  | 10.10.20.21         | Internal IIS Web Server (intranet.corp.lab.local) with SAN TLS Certificate (HTTPS 443)             |
 | MGMT-PC  | Windows 10 Pro      | VLAN10-MGMT (10.10.10.0/24) | 10.10.10.100 (DHCP) | Dedicated Tiered Admin Workstation (RSAT, mmc, OPNsense Management)                                |
 | CL1      | Windows 10 Pro      | VLAN30-CLI (10.10.30.0/24)  | 10.10.30.100 (DHCP) | Domain-Joined End-User Client (corp.lab.local)                                                     |
