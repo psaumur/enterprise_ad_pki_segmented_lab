@@ -26,14 +26,13 @@ This environment demonstrates:
 | MGMT-PC  | Windows 10 Pro      | VLAN10-MGMT (10.10.10.0/24) | 10.10.10.100 (DHCP) | Dedicated Tiered Admin Workstation (RSAT, mmc, OPNsense Management)                                |
 | CL1      | Windows 10 Pro      | VLAN30-CLI (10.10.30.0/24)  | 10.10.30.100 (DHCP) | Domain-Joined End-User Client (corp.lab.local)                                                     |
 
-</br>
----
+------------------
 
-## <ins>Key Components</ins>
+### <ins>Key Components</ins>
 
 Zero-Trust VLAN Segmentation & Stateful Firewalling (OPNsense):
-* Isolated Administration (VLAN10), Core Infrastructure (VLAN20), and User Endpoints (VLAN30).
-* Client traffic is restricted to DNS/AD authentication and HTTP/HTTPS (80/443) to SUB-CA1 and WEB1, while lateral administrative protocols (RDP 3389, SMB 445, WinRM 5985) are explicitly blocked from VLAN30.
+* Isolated Administration (VLAN10), Core Servers (VLAN20), and User Endpoints (VLAN30).
+* Client traffic is restricted to DNS/AD Authentication and HTTP/HTTPS (80/443) to SUB-CA1 and WEB1, while lateral Administrative protocols (RDP 3389, SMB 445, WinRM 5985) are explicitly blocked from VLAN30.
 </br>
 Redundant Identity & Name Resolution (AD DS & DNS):</br>
 
@@ -56,10 +55,10 @@ End-to-End Trusted Internal HTTPS (WEB1):</br>
 * Created a custom Corp-Web-Server certificate template supporting Subject Alternative Names (SAN)
 * Enrolled intranet.corp.lab.local on WEB1
 * Bound TLS on port 443.
-</br>
----
 
-## <ins>Validation & Verification Testing</ins> :
+-------------------------
+
+### <ins>Validation Testing</ins> : </br>
 
 Active Directory Replication:
 * Confirmed 0 replication errors between DC1 and DC2 via repadmin /replsummary.
