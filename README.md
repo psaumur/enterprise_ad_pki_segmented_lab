@@ -33,7 +33,7 @@ A personal homelab simulating a segmented enterprise network built using Virtual
 
 Zero-Trust VLAN Segmentation & Stateful Firewalling (OPNsense):
 * Isolated Administration (VLAN10), Core Servers (VLAN20), and User Endpoints (VLAN30).
-* Client traffic is restricted to DNS/AD Authentication and HTTP/HTTPS (80/443) to SUB-CA1 and WEB1, while lateral Administrative protocols (RDP 3389, SMB 445, WinRM 5985) are explicitly blocked from VLAN30.
+* Client traffic restricted to DNS/AD Authentication and HTTP/HTTPS (80/443) to SUB-CA1 and WEB1, while Administrative protocols (RDP 3389, SMB 445, WinRM 5985) are explicitly blocked from VLAN30.
 </br>
 Redundant Identity & Name Resolution (AD DS & DNS):</br>
 
