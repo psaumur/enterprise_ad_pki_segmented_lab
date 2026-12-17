@@ -7,7 +7,7 @@
 A personal homelab simulating a segmented enterprise network built using VirtualBox, Windows Server 2022, Windows 10 Pro, and OPNsense.
 </br></br>
 
-This environment demonstrates:
+<ins>This environment demonstrates</ins> :
 * Least-privilege inter-VLAN firewalling
 * Multi-master Active Directory replication
 * Centralized DHCP Relay
@@ -60,19 +60,19 @@ End-to-End Trusted Internal HTTPS (WEB1):</br>
 
 ### <ins>Validation Testing</ins> : </br>
 
-Active Directory Replication:
+Active Directory Replication
 * Confirmed 0 replication errors between DC1 and DC2 via repadmin /replsummary.
 </br>
 
-PKI Chain & Revocation Health:
+PKI Chain & Revocation Health
 * Verified green OK status across all CA certificates, HTTP AIA locations, and Base/Delta CRL endpoints in pkiview.msc.
 </br>
 
-Firewall Segmentation Enforcement:
+Firewall Segmentation Enforcement
 * Verified from CL1 (10.10.30.100) that `https://lab.local` loaded with a trusted padlock (TCP 443 -> True), while `Test-NetConnection 10.10.20.21 -Port 3389` and `445` returned `False`.
 </br>
 
-Real-World Troubleshooting Log:
+Troubleshooting Log
 * Documented root-cause fixes for CRYPT_E_REVOCATION_OFFLINE startup blocks
 * IIS allowDoubleEscaping for + Delta CRL URLs
 * AD Certification Authorities container cleanup.
