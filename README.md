@@ -1,7 +1,8 @@
 # Enterprise Segmented Active Directory, Two-Tier PKI & OPNsense Lab
 
 
-<img width="3040" height="3448" alt="image" src="https://github.com/user-attachments/assets/e5ed831f-3b0b-4591-baf3-ac9706996ef2" /></br></br>
+<img width="3040" height="3448" alt="image" src="https://github.com/user-attachments/assets/ff14aedb-b23d-430b-b415-c9bdc31e36a2" />
+</br></br>
 
 
 A personal homelab simulating a segmented enterprise network built using VirtualBox, Windows Server 2022, Windows 10 Pro, and OPNsense.
