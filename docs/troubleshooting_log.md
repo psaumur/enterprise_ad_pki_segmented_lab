@@ -13,7 +13,7 @@ What caused it?
 * When AD CS starts, it validates the Subordinate CA certificate chain up to Corp-Root-CA—including downloading the Root CA's CRL over HTTP. An invalid CDP URI had initially been stamped into the Root CA certificate, preventing CryptoAPI from reaching the CRL.
 
 How it was fixed:</br>
-* Corrected the CDP and AIA HTTP URIs on ROOT-CA to point to `http://lab.local<CaName><CRLNameSuffix>.crl` and republished the CRL (certutil -CRL).
+* Corrected the CDP and AIA HTTP URIs on ROOT-CA to point to `http://pki.corp.lab.local<CaName><CRLNameSuffix>.crl` and republished the CRL (certutil -CRL).
 * Re-signed `SUB-CA1.req` on ROOT-CA, cleared Windows' negative CRL cache (`certutil -urlcache * delete`), installed the updated .p7b chain, and started CertSvc.
 
 ------
@@ -52,7 +52,7 @@ What caused it?
 * Installing the Web-Server role on Windows Server 2022 enables the inbound Windows Defender Firewall rule for HTTP (Port 80) by default, but leaves the inbound HTTPS (Port 443) rule disabled.
 
 How it was fixed:</br>
-* Enabled the host firewall rule on WEB1 (`Enable-NetFirewallRule -DisplayName "World Wide Web Services (HTTPS Traffic-In)"`), allowing CL1 to load `https://lab.local` with a trusted padlock while keeping RDP (3389) and SMB (445) blocked at the OPNsense firewall.
+* Enabled the host firewall rule on WEB1 (`Enable-NetFirewallRule -DisplayName "World Wide Web Services (HTTPS Traffic-In)"`), allowing CL1 to load `https://intranet.corp.lab.local` with a trusted padlock while keeping RDP (3389) and SMB (445) blocked at the OPNsense firewall.
 
 -------
 
