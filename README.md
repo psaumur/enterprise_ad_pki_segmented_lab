@@ -86,4 +86,4 @@ Troubleshooting Log
 
 • `scripts/` — PowerShell deployment scripts used to configure AD DS, DNS, DHCP, Two-Tier PKI, and IIS HTTPS bindings.
 
-• `docs/` — Verification command outputs and troubleshooting notes.
+• `docs/` — Troubleshooting notes.
