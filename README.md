@@ -70,7 +70,7 @@ PKI Chain & Revocation Health
 </br>
 
 Firewall Segmentation Enforcement
-* Verified from CL1 (10.10.30.100) that `https://lab.local` loaded with a trusted padlock (TCP 443 -> True), while `Test-NetConnection 10.10.20.21 -Port 3389` and `445` returned `False`.
+* Verified from CL1 (10.10.30.100) that `https://pki.corp.lab.local` loaded with a trusted padlock (TCP 443 -> True), while `Test-NetConnection 10.10.20.21 -Port 3389` and `445` returned `False`.
 </br>
 
 Troubleshooting Log
