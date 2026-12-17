@@ -11,7 +11,7 @@ A personal homelab simulating a segmented enterprise network built using Virtual
 <ins>This environment demonstrates</ins> :
 * Least-privilege inter-VLAN firewalling
 * Multi-master Active Directory replication
-* Centralized DHCP Relay
+* A centralized DHCP Relay
 * An Air-gapped, two-tier Public Key Infrastructure (AD CS + IIS) serving trusted internal HTTPS certificates.</br></br>
 
 <ins>Network & Host Architecture</ins> :
@@ -75,6 +75,6 @@ Firewall Segmentation Enforcement
 
 Troubleshooting Log
 * Documented root-cause fixes for CRYPT_E_REVOCATION_OFFLINE startup blocks
-* IIS allowDoubleEscaping for + Delta CRL URLs
+* IIS allowDoubleEscaping for + Delta CRL URLs (truncated strings)
 * AD Certification Authorities container cleanup.
 </br>
