@@ -12,7 +12,10 @@ A personal homelab simulating a segmented enterprise network built using Virtual
 * Least-privilege inter-VLAN firewalling
 * Multi-master Active Directory replication
 * A centralized DHCP Relay
-* An Air-gapped, two-tier Public Key Infrastructure (AD CS + IIS) serving trusted internal HTTPS certificates.</br></br>
+* An Air-gapped, two-tier Public Key Infrastructure (AD CS + IIS) serving trusted internal HTTPS certificates.
+* An Enterprise File Server
+
+</br></br>
 
 <ins>Network & Host Architecture</ins> :
 
@@ -56,10 +59,12 @@ End-to-End Trusted Internal HTTPS (WEB1):</br>
 * Created a custom Corp-Web-Server certificate template supporting Subject Alternative Names (SAN)
 * Enrolled intranet.corp.lab.local on WEB1
 * Bound TLS on port 443.
-
+</br>
 Role-Based File Services & Storage Abstraction (`FS-1`):</br>
+
 * Implemented `AGDLP` (*Accounts → Global Groups → Domain Local Groups → Permissions*) to enforce granular `NTFS` and `SMB` access controls across department shares (`HR$`, `Finance$`).
-* Deployed a Domain-Based `DFS` Namespace (`\\corp.lab.local\CorpFiles`) with Access-Based Enumeration (ABE) to abstract physical server paths and hide unauthorized folders, paired with a destination-pinned OPNsense rule allowing `TCP 445` from `VLAN30` strictly to `10.10.20.22`.
+* Deployed a Domain-Based `DFS` Namespace (`\\corp.lab.local\CorpFiles`) with Access-Based Enumeration (ABE) to abstract physical server paths and hide unauthorized folders
+* Destination-pinned OPNsense rule allowing `TCP 445` from `VLAN30` strictly to `10.10.20.22` only.
 
 -------------------------
 
