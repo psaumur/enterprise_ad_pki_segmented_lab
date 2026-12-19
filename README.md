@@ -26,7 +26,7 @@ A personal homelab simulating a segmented enterprise network built using Virtual
 | WEB1     | Windows Server 2022 | VLAN20-SRV (10.10.20.0/24)  | 10.10.20.21         | Internal IIS Web Server (intranet.corp.lab.local) with SAN TLS Certificate (HTTPS 443)             |
 | MGMT-PC  | Windows 10 Pro      | VLAN10-MGMT (10.10.10.0/24) | 10.10.10.100 (DHCP) | Dedicated Tiered Admin Workstation (RSAT, mmc, OPNsense Management)                                |
 | CL1      | Windows 10 Pro      | VLAN30-CLI (10.10.30.0/24)  | 10.10.30.100 (DHCP) | Domain-Joined End-User Client (corp.lab.local)                                                     |
-
+| FS-1     | Windows 10 Pro      | VLAN20-SRV (10.10.20.0/24)  | 10.10.20.22         | Enterprise File Server (`SMB`), AGDLP RBAC, Domain-Based DFS Namespace (`\\corp.lab.local\CorpFiles`) with ABE |
 ------------------
 
 ### <ins>Key Components</ins>
@@ -57,6 +57,10 @@ End-to-End Trusted Internal HTTPS (WEB1):</br>
 * Enrolled intranet.corp.lab.local on WEB1
 * Bound TLS on port 443.
 
+Role-Based File Services & Storage Abstraction (`FS-1`):</br>
+* Implemented `AGDLP` (*Accounts → Global Groups → Domain Local Groups → Permissions*) to enforce granular `NTFS` and `SMB` access controls across department shares (`HR$`, `Finance$`).
+* Deployed a Domain-Based `DFS` Namespace (`\\corp.lab.local\CorpFiles`) with Access-Based Enumeration (ABE) to abstract physical server paths and hide unauthorized folders, paired with a destination-pinned OPNsense rule allowing `TCP 445` from `VLAN30` strictly to `10.10.20.22`.
+
 -------------------------
 
 ### <ins>Validation Testing</ins> : </br>
@@ -71,6 +75,10 @@ PKI Chain & Revocation Health
 
 Firewall Segmentation Enforcement
 * Verified from CL1 (10.10.30.100) that `https://intranet.corp.lab.local` loaded with a trusted padlock (TCP 443 -> True), while `Test-NetConnection 10.10.20.21 -Port 3389` and `445` returned `False`.
+</br>
+
+AGDLP & DFS Access-Based Enumeration
+* Verified from `CL1` (`VLAN30`) that `CORP\alice` sees only `HR` and `CORP\bob` sees only `Finance` inside `\\corp.lab.local\CorpFiles`, while `TCP 445` (`SMB`) remains permitted solely to `FS-1` (`10.10.20.22`) and blocked to all other `VLAN20` servers.
 </br>
 
 Troubleshooting Log
