@@ -95,8 +95,8 @@ Troubleshooting Log
 
 <ins>Repository Contents</ins> : </br>
 
-• [diagrams/](https://github.com/psaumur/enterprise_ad_pki_segmented_lab/tree/main/diagrams) — Draw.io network and PKI architecture diagram (.png and .drawio).
+• [diagrams/](https://github.com/psaumur/enterprise_ad_pki_segmented_lab/tree/main/diagrams) - Draw.io network and PKI architecture diagram (.png and .drawio).
 
-• [scripts/](https://github.com/psaumur/enterprise_ad_pki_segmented_lab/tree/main/scripts) — PowerShell deployment scripts used to configure AD DS, DNS, DHCP, Two-Tier PKI, and IIS HTTPS bindings.
+• [scripts/](https://github.com/psaumur/enterprise_ad_pki_segmented_lab/tree/main/scripts) - PowerShell deployment scripts used to configure AD DS, DNS, DHCP, Two-Tier PKI, and IIS HTTPS bindings.
 
-• [docs/](https://github.com/psaumur/enterprise_ad_pki_segmented_lab/tree/main/docs) — Troubleshooting notes.
+• [docs/](https://github.com/psaumur/enterprise_ad_pki_segmented_lab/tree/main/docs) - Troubleshooting notes.
