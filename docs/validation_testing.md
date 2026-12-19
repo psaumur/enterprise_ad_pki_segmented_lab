@@ -128,3 +128,40 @@ Port 443 (HTTPS): TcpTestSucceeded : True
 Port 3389 (RDP): TcpTestSucceeded : False (dropped by OPNsense CLI firewall policy).
 Port 445 (SMB): TcpTestSucceeded : False (dropped by OPNsense CLI firewall policy
 ```
+
+---
+
+### Role-Based File Services, AGDLP & DFS Access-Based Enumeration (CL1 >> FS-1)
+
+Destination-Pinned SMB Firewall Verification
+
+Run on CL1 (10.10.30.100) to confirm OPNsense allows SMB (TCP 445) specifically to FS-1 (10.10.20.22) while keeping 445 blocked to all other VLAN20 servers:
+
+Powershell:
+
+```
+Test-NetConnection -ComputerName 10.10.20.22 -Port 445
+Test-NetConnection -ComputerName 10.10.20.21 -Port 445
+```
+
+Output:
+
+FS-1 (10.10.20.22:445): `TcpTestSucceeded : True`
+
+WEB1 (10.10.20.21:445): `TcpTestSucceeded : False`
+
+</br></br>
+Domain-Based DFS Namespace & Access-Based Enumeration (ABE)
+
+Accessed `\\corp.lab.local\CorpFiles` from CL1 under separate department user sessions:
+
+Powershell:
+
+```
+dir \\corp.lab.local\CorpFiles
+```
+
+Output:</br>
+
+Signed in as CORP\alice : Displays only "HR" folder ("Finance" folder is hidden by ABE).
+Signed in as CORP\bob : Displays only "Finance" folder ("HR" folder is hidden by ABE).
