@@ -1,7 +1,7 @@
 # Enterprise Segmented Active Directory, Two-Tier PKI & OPNsense Lab
 
 
-<img width="3040" height="3448" alt="image" src="https://github.com/user-attachments/assets/ff14aedb-b23d-430b-b415-c9bdc31e36a2" />
+<img width="3108" height="3448" alt="image" src="https://github.com/user-attachments/assets/2b9df049-9e7c-4d91-9c75-9e0c597f7186" />
 </br></br>
 
 
